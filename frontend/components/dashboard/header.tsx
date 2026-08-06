@@ -107,7 +107,7 @@ export default function DashboardHeader({ onMenuClick, onRespond }: { onMenuClic
             <Menu className="h-5 w-5" />
           </button>
           <div className="flex items-center">
-            <h1 className="text-lg font-extrabold tracking-tighter text-black lg:hidden">AetherNet</h1>
+            <h1 className="text-lg font-extrabold tracking-tighter text-black lg:hidden">NearHelp</h1>
           </div>
         </div>
 

@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'AetherNet — Community-Powered Emergency Response',
-  description: 'When seconds matter, your neighbours are faster than 911. AetherNet activates the people around you instantly.',
+  title: 'NearHelp — Community-Powered Emergency Response',
+  description: 'When seconds matter, your neighbours are faster than 911. NearHelp activates the people around you instantly.',
   generator: 'v0.app',
   icons: {
     icon: [

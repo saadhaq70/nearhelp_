@@ -120,7 +120,7 @@ export default function Navbar({
               <span className="bg-[#1E1E22] rounded-lg p-1.5">
                 <ShieldAlert className="w-5 h-5 text-white" />
               </span>
-              <span className="text-white font-semibold text-sm pr-1">AetherNet</span>
+              <span className="text-white font-semibold text-sm pr-1">NearHelp</span>
             </button>
 
             {/* Nav links — hidden on mobile */}
@@ -311,7 +311,7 @@ export default function Navbar({
                   <span className="bg-[#1E1E22] rounded-lg p-1.5">
                     <ShieldAlert className="w-5 h-5 text-white" />
                   </span>
-                  <span className="text-white font-semibold text-sm">AetherNet</span>
+                  <span className="text-white font-semibold text-sm">NearHelp</span>
                 </div>
                 <button
                   onClick={() => setDrawerOpen(false)}

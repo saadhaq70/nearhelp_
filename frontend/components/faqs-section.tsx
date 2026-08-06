@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "Do I need to share my real location?",
-    a: "AetherNet uses a community map without exposing your precise GPS to responders.",
+    a: "NearHelp uses a community map without exposing your precise GPS to responders.",
   },
   {
     q: "What happens if someone sends a fake SOS?",
@@ -26,8 +26,8 @@ const FAQS = [
     a: "Medical (doctor, nurse, CPR trained), mechanical, and general first-aid skills.",
   },
   {
-    q: "Is AetherNet free to use?",
-    a: "Yes, AetherNet is entirely free for individuals. Community trust is our currency.",
+    q: "Is NearHelp free to use?",
+    a: "Yes, NearHelp is entirely free for individuals. Community trust is our currency.",
   },
 ];
 

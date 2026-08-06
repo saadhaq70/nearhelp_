@@ -104,7 +104,7 @@ export default function Sidebar({
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF3B30]">
               <Radio className="h-4 w-4 text-white" />
             </div>
-            <span className="text-lg font-bold tracking-tight text-[#161618]">AetherNet</span>
+            <span className="text-lg font-bold tracking-tight text-[#161618]">NearHelp</span>
           </div>
           <button
             onClick={() => setIsOpen?.(false)}

@@ -42,7 +42,7 @@ export function CtaBanner() {
             whileTap={{ scale: 0.96 }}
             className="bg-white text-[#161618] text-base font-semibold px-8 py-3.5 rounded-full shadow-lg hover:bg-[#F0F0F0] transition-colors duration-150 select-none cursor-pointer"
           >
-            Join AetherNet
+            Join NearHelp
           </motion.button>
         </Link>
       </div>
@@ -63,7 +63,7 @@ export function Footer() {
           <span className="bg-white/10 rounded-lg p-1.5">
             <ShieldAlert size={16} className="text-white" />
           </span>
-          AetherNet
+          NearHelp
         </div>
 
         {/* Nav links */}
@@ -100,7 +100,7 @@ export function Footer() {
             <Twitter size={18} />
           </a>
           <span className="text-xs text-[#555]">
-            &copy; {new Date().getFullYear()} AetherNet
+            &copy; {new Date().getFullYear()} NearHelp
           </span>
         </div>
       </div>

@@ -51,7 +51,7 @@ export default function AboutSection() {
             Most emergencies are resolved before ambulances arrive.
           </h2>
           <p className="text-[#555] text-lg leading-relaxed">
-            AetherNet turns neighbours, bystanders, and skilled community members
+            NearHelp turns neighbours, bystanders, and skilled community members
             into a first-response layer. By activating the people already around
             you, we bridge the critical gap between when something happens and
             when official services arrive.

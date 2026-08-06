@@ -139,7 +139,7 @@ export default function AnonymousPage() {
         <div className="min-h-screen bg-[#F8F8FA] text-[#161618]">
             {/* Navbar */}
             <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 bg-white/80 backdrop-blur-md border-b border-[#E5E5E5]">
-                <a href="/" className="text-lg font-black tracking-tight text-[#161618]">AetherNet</a>
+                <a href="/" className="text-lg font-black tracking-tight text-[#161618]">NearHelp</a>
                 <div className="flex items-center gap-3">
                     <button
                         onClick={() => setShowEmergency(true)}
@@ -303,7 +303,7 @@ export default function AnonymousPage() {
                     </div>
 
                     <p className="text-[#A0A0A8] text-xs text-center mt-4">
-                        Calls open your phone dialer. AetherNet does not handle call routing.
+                        Calls open your phone dialer. NearHelp does not handle call routing.
                     </p>
                 </div>
             </div>

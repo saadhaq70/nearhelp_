@@ -80,7 +80,7 @@ export default function HeroSection() {
           variants={fadeUp}
           className="text-lg text-[#555] max-w-xl mx-auto mt-4 leading-relaxed"
         >
-          When seconds matter, your neighbours are faster than 911. AetherNet
+          When seconds matter, your neighbours are faster than 911. NearHelp
           activates the people around you instantly.
         </motion.p>
 
