@@ -179,7 +179,7 @@ export default function AiAssistantCard({ guidance, activeSOS }: { guidance?: st
     setMessages(prev => [...prev, { role: "user", text }]);
 
     try {
-      // Call backend Mistral AI endpoint (public endpoint - no auth required for emergency use)
+      // Call backend Mistral AI endpoint via LangChain (public endpoint - no auth required for emergency use)
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'}/sos/ai-chat`, {
         method: 'POST',
         headers: { 
@@ -206,7 +206,7 @@ export default function AiAssistantCard({ guidance, activeSOS }: { guidance?: st
       const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || getReply(text);
       setMessages(prev => [...prev, { role: "assistant", text: reply }]);
     } catch (error) {
-      console.error('Backend Mistral AI error:', error);
+      console.error('Backend Mistral AI via LangChain error:', error);
       // Fallback to local keyword engine if backend fails
       const reply = getReply(text);
       setMessages(prev => [...prev, { role: "assistant", text: reply }]);

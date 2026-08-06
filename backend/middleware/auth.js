@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const prisma = require('../config/prisma');
-
+// for web sockets
 const auth = async (req, res, next) => {
     let token;
 

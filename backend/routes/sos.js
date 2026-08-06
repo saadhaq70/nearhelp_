@@ -27,7 +27,7 @@ router.post('/chat-assist', (req, res) => {
     res.json({ reply });
 });
 
-// Mistral AI chat - public endpoint for emergency guidance (no auth required)
+// Mistral AI chat via LangChain - public endpoint for emergency guidance (no auth required)
 router.post('/ai-chat', require('../controllers/sosController').handlePublicAIChat);
 
 // Protected routes

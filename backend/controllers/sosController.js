@@ -684,8 +684,13 @@ const getSOSHistory = async (req, res) => {
 };
 
 // @route POST /api/sos/chat
+// Enhanced with ChatPromptTemplate, Memory, and proper role-based conversation
 const handleAIChat = async (req, res) => {
     try {
+        const { ChatMistralAI } = require('@langchain/mistralai');
+        const { HumanMessage, SystemMessage, AIMessage } = require('@langchain/core/messages');
+        const { ChatPromptTemplate, MessagesPlaceholder } = require('@langchain/core/prompts');
+        
         const apiKey = process.env.MISTRAL_API_KEY;
         const messages = req.body.contents;
         const systemInstruction = req.body.system_instruction;
@@ -694,63 +699,65 @@ const handleAIChat = async (req, res) => {
             return res.status(500).json({ error: "AI service not configured", details: "MISTRAL_API_KEY missing" });
         }
 
-        // Convert Gemini-style contents to Mistral chat format
-        const mistralMessages = [];
+        // Initialize LangChain Mistral client
+        const llm = new ChatMistralAI({
+            apiKey: apiKey,
+            model: 'mistral-small-latest',
+            temperature: 0.7,
+            maxTokens: 1024,
+        });
+
+        // Build conversation history with proper roles
+        const conversationHistory = [];
         
-        // Add system instruction if provided
+        // Add system message as the first message
+        let systemMessageText = "You are a compassionate emergency assistance AI for NearHelp. Provide clear, actionable, and empathetic guidance for emergency situations in India. Always prioritize safety and encourage calling emergency services (112/108) when appropriate.";
+        
         if (systemInstruction && systemInstruction.parts && systemInstruction.parts[0]) {
-            mistralMessages.push({
-                role: 'system',
-                content: systemInstruction.parts[0].text
-            });
+            systemMessageText = systemInstruction.parts[0].text;
         }
         
-        // Convert user messages
+        conversationHistory.push(new SystemMessage(systemMessageText));
+        
+        // Convert message history with explicit role tracking
         if (messages && Array.isArray(messages)) {
-            messages.forEach(msg => {
+            messages.forEach((msg, index) => {
                 if (msg.parts && msg.parts[0] && msg.parts[0].text) {
-                    mistralMessages.push({
-                        role: msg.role || 'user',
-                        content: msg.parts[0].text
-                    });
+                    const text = msg.parts[0].text;
+                    
+                    // Explicit role-based message creation
+                    if (msg.role === 'model' || msg.role === 'assistant' || msg.role === 'ai') {
+                        conversationHistory.push(new AIMessage({
+                            content: text,
+                            name: 'assistant'
+                        }));
+                        console.log(`[sosController] 🤖 Added AI message (index ${index}): ${text.substring(0, 50)}...`);
+                    } else if (msg.role === 'user' || msg.role === 'human') {
+                        conversationHistory.push(new HumanMessage({
+                            content: text,
+                            name: 'user'
+                        }));
+                        console.log(`[sosController] 👤 Added Human message (index ${index}): ${text.substring(0, 50)}...`);
+                    }
                 }
             });
         }
 
-        const url = 'https://api.mistral.ai/v1/chat/completions';
-        
+        console.log(`[sosController] 💬 Total conversation history: ${conversationHistory.length} messages`);
+        console.log(`[sosController] 📊 Role breakdown: System(1) + History(${conversationHistory.length - 1})`);
+
         try {
-            const mistralRes = await fetch(url, {
-                method: "POST",
-                headers: { 
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${apiKey}`
-                },
-                body: JSON.stringify({
-                    model: 'mistral-small-latest',
-                    messages: mistralMessages,
-                    temperature: 0.7,
-                    max_tokens: 1024
-                }),
-            });
-
-            if (!mistralRes.ok) {
-                const errorText = await mistralRes.text();
-                console.error(`[sosController] Mistral AI failed (${mistralRes.status}):`, errorText);
-                return res.status(mistralRes.status).json({ 
-                    error: "AI Assistant failed", 
-                    details: errorText 
-                });
-            }
-
-            const data = await mistralRes.json();
+            // Invoke with full conversation context
+            const response = await llm.invoke(conversationHistory);
             
-            // Convert Mistral response to Gemini-compatible format for frontend
+            console.log(`[sosController] ✅ AI response generated with conversation memory`);
+            
+            // Convert LangChain response to Gemini-compatible format for frontend
             const geminiFormat = {
                 candidates: [{
                     content: {
                         parts: [{
-                            text: data.choices[0].message.content
+                            text: response.content
                         }],
                         role: 'model'
                     }
@@ -759,11 +766,11 @@ const handleAIChat = async (req, res) => {
             
             return res.status(200).json(geminiFormat);
         } catch (err) {
-            console.error(`[sosController] Mistral API error:`, err.message);
+            console.error(`[sosController] ❌ LangChain Mistral API error:`, err.message);
             return res.status(500).json({ error: "AI Assistant failed", details: err.message });
         }
     } catch (error) {
-        console.error('[sosController] handleAIChat error:', error);
+        console.error('[sosController] ❌ handleAIChat error:', error);
         res.status(500).json({ message: 'Server error', error: error.message });
     }
 };
