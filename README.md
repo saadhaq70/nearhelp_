@@ -216,9 +216,7 @@ nearhelp/
 │
 ├── .gitignore
 ├── README.md                   # This file
-├── LANGCHAIN_FULL_IMPLEMENTATION.md
-├── LANGCHAIN_MIGRATION.md
-└── DEPLOYMENT_CHAT_SUMMARY.md
+
 ```
 
 ---
