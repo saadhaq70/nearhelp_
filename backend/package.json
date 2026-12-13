@@ -17,6 +17,8 @@
     "@google/genai": "^2.8.0",
     "@google/generative-ai": "^0.24.1",
     "@langchain/mistralai": "^1.2.0",
+    "@mistralai/mistralai": "^1.15.1",
+    "@prisma/adapter-neon": "^6.19.3",
     "@prisma/client": "^6.10.0",
     "axios": "^1.13.6",
     "bcryptjs": "^3.0.3",
@@ -27,9 +29,15 @@
     "jsonwebtoken": "^9.0.3",
     "langchain": "^1.5.3",
     "socket.io": "^4.8.3",
-    "socket.io-client": "^4.8.3"
+    "socket.io-client": "^4.8.3",
+    "ws": "^8.22.0"
   },
   "devDependencies": {
     "prisma": "^6.10.0"
+  },
+  "overrides": {
+    "@langchain/mistralai": {
+      "@mistralai/mistralai": "1.15.1"
+    }
   }
 }
