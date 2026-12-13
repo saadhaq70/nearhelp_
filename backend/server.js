@@ -50,7 +50,7 @@ app.set('io', io);
 
 require('./sockets')(io);
 
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
     if (process.env.NODE_ENV !== 'production') {
         console.log(`🚀 Server running on port ${PORT}`);
     }
