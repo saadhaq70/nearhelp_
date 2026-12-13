@@ -301,13 +301,15 @@ export default function SOSButton() {
     const generateCallScript = async (type: string, data: any) => {
         const name = user?.name || 'a NearHelp user';
         const description = data?.description || '';
-        const lat = user?.lat || data?.lat;
-        const lng = user?.lng || data?.lng;
+        const rawLat = user?.lat ?? data?.lat;
+        const rawLng = user?.lng ?? data?.lng;
+        const lat = rawLat == null || rawLat === '' ? NaN : Number(rawLat);
+        const lng = rawLng == null || rawLng === '' ? NaN : Number(rawLng);
         const landmark = data?.landmark || '';
         
         // Get real address from GPS coordinates
         let locationInfo = '';
-        if (lat && lng) {
+        if (Number.isFinite(lat) && Number.isFinite(lng)) {
             try {
                 const address = await getEmergencyLocation(lat, lng, landmark);
                 locationInfo = address;
