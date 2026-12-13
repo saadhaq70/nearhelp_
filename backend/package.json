@@ -17,7 +17,7 @@
     "@google/genai": "^2.8.0",
     "@google/generative-ai": "^0.24.1",
     "@langchain/mistralai": "^1.2.0",
-    "@mistralai/mistralai": "^1.15.1",
+    "@mistralai/mistralai": "1.15.1",
     "@prisma/adapter-neon": "^6.19.3",
     "@prisma/client": "^6.10.0",
     "axios": "^1.13.6",
@@ -27,7 +27,7 @@
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "langchain": "^1.5.3",
+    "langchain": "1.5.3",
     "socket.io": "^4.8.3",
     "socket.io-client": "^4.8.3",
     "ws": "^8.22.0"
